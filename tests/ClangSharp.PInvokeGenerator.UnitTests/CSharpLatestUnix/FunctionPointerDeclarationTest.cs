@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace ClangSharp.UnitTests;
 
-[Platform("unix")]
+[Platform("unix,macosx")]
 public sealed class CSharpLatestUnix_FunctionPointerDeclarationTest : FunctionPointerDeclarationTest
 {
     protected override Task BasicTestImpl()

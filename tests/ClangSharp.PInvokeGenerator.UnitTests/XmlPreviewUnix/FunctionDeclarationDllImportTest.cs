@@ -7,7 +7,7 @@ using NUnit.Framework;
 
 namespace ClangSharp.UnitTests;
 
-[Platform("unix")]
+[Platform("unix,macosx")]
 public sealed class XmlPreviewUnix_FunctionDeclarationDllImportTest : FunctionDeclarationDllImportTest
 {
     protected override Task BasicTestImpl()

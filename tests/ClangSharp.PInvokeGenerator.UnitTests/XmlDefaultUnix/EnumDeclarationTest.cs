@@ -6,7 +6,7 @@ using NUnit.Framework;
 
 namespace ClangSharp.UnitTests;
 
-[Platform("unix")]
+[Platform("unix,macosx")]
 public sealed class XmlDefaultUnix_EnumDeclarationTest : EnumDeclarationTest
 {
     protected override Task BasicTestImpl()

@@ -7,7 +7,7 @@ using NUnit.Framework;
 
 namespace ClangSharp.UnitTests;
 
-[Platform("unix")]
+[Platform("unix,macosx")]
 public sealed class XmlLatestUnix_CXXMethodDeclarationTest : CXXMethodDeclarationXmlTest
 {
     protected override Task DefaultParameterInheritedFromTemplateTestImpl()

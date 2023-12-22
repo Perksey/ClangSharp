@@ -6,7 +6,7 @@ using NUnit.Framework;
 
 namespace ClangSharp.UnitTests;
 
-[Platform("unix")]
+[Platform("unix,macosx")]
 public sealed class XmlLatestUnix_VarDeclarationTest : VarDeclarationTest
 {
     protected override Task BasicTestImpl(string nativeType, string expectedManagedType)

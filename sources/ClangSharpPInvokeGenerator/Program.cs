@@ -1091,7 +1091,7 @@ internal static class Program
             aliases: s_languageOptionAliases,
             description: "Treat subsequent input files as having type <language>.",
             getDefaultValue: () => "c++"
-        ).FromAmong("c", "c++");
+        ).FromAmong("c", "c++", "objective-c", "objective-c++");
     }
 
     private static Option<string> GetLibraryOption()

@@ -885,6 +885,15 @@ public static partial class @clangsharp
     [return: NativeTypeName("int64_t")]
     public static extern long Cursor_getVtblIdx(CXCursor C);
 
+    [DllImport("libClangSharp", CallingConvention = CallingConvention.Cdecl, EntryPoint = "clangsharp_Cursor_getSelector", ExactSpelling = true)]
+    public static extern CXString Cursor_getSelector(CXCursor C);
+
+    [DllImport("libClangSharp", CallingConvention = CallingConvention.Cdecl, EntryPoint = "clangsharp_Cursor_getGetterName", ExactSpelling = true)]
+    public static extern CXString Cursor_getGetterName(CXCursor C);
+
+    [DllImport("libClangSharp", CallingConvention = CallingConvention.Cdecl, EntryPoint = "clangsharp_Cursor_getSetterName", ExactSpelling = true)]
+    public static extern CXString Cursor_getSetterName(CXCursor C);
+
     [DllImport("libClangSharp", CallingConvention = CallingConvention.Cdecl, EntryPoint = "clangsharp_getVersion", ExactSpelling = true)]
     public static extern CXString getVersion();
 

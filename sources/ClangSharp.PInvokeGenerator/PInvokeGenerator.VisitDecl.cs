@@ -93,10 +93,14 @@ public partial class PInvokeGenerator
             // case CX_DeclKind_ObjCCategory:
             // case CX_DeclKind_ObjCCategoryImpl:
             // case CX_DeclKind_ObjCImplementation:
-            // case CX_DeclKind_ObjCInterface:
-            // case CX_DeclKind_ObjCProtocol:
-            // case CX_DeclKind_ObjCMethod:
-            // case CX_DeclKind_ObjCProperty:
+            case CX_DeclKind_ObjCInterface:
+            case CX_DeclKind_ObjCProtocol:
+            {
+                VisitObjCContainerDecl((ObjCContainerDecl)decl);
+                break;
+            }
+            // TODO case CX_DeclKind_ObjCMethod:
+            // TODO case CX_DeclKind_ObjCProperty:
             // case CX_DeclKind_BuiltinTemplate:
             // case CX_DeclKind_Concept:
 
@@ -1358,6 +1362,74 @@ public partial class PInvokeGenerator
                    (IsStmtAsWritten<CastExpr>(defaultArg, out var castExpr, removeParens: true) && (castExpr.CastKind == CX_CK_NullToPointer)) ||
                    (IsStmtAsWritten<IntegerLiteral>(defaultArg, out var integerLiteral, removeParens: true) && (integerLiteral.Value == 0));
         }
+    }
+
+    private unsafe void VisitObjCContainerDecl(ObjCContainerDecl decl)
+    {
+        if (IsExcluded(decl))
+        {
+            return;
+        }
+
+        var nativeName = GetCursorName(decl);
+        var name = GetRemappedCursorName(decl);
+        var escapedName = EscapeName(name);
+        IReadOnlyList<ObjCContainerDecl> baseProtos = decl switch {
+            ObjCInterfaceDecl { Protocols: { Count: > 0 } protocols, SuperClass: { Name.Length: > 0 } sc } =>
+                [sc, ..protocols],
+            ObjCProtocolDecl { Protocols: { Count: > 0 } protocols } => protocols,
+            _ => Array.Empty<ObjCContainerDecl>()
+        };
+        var nativeInheritance = string.Join(',', baseProtos.Select(x => x.Name));
+
+        StartUsingOutputBuilder(name);
+        {
+            Debug.Assert(_outputBuilder is not null);
+            var isUnsafe = true;
+            var sDesc = new StructDesc {
+                AccessSpecifier = AccessSpecifier.Public,
+                CustomAttrGeneratorData = (decl, this),
+                EscapedName = escapedName,
+                Flags = StructFlags.Unsafe,
+                Layout = default,
+                Location = decl.Location,
+                WriteCustomAttrs = _ => { },
+                Uuid = null,
+                NativeType = decl switch {
+                    ObjCInterfaceDecl => $"@interface {nativeName}",
+                    ObjCProtocolDecl => $"@protocol {nativeName}",
+                    _ => nativeName
+                },
+                NativeInheritance = _config.GenerateNativeInheritanceAttribute && nativeInheritance.Length > 0
+                    ? nativeInheritance
+                    : null
+            };
+            _outputBuilder.BeginStruct(in sDesc);
+            var cctorDesc = new FunctionOrDelegateDesc {
+                AccessSpecifier = AccessSpecifier.None,
+                NativeTypeName = name,
+                EscapedName = ".cctor",
+                EntryPoint = string.Empty,
+                ParentName = name,
+                LibraryPath = null,
+                ReturnType = string.Empty,
+                CallingConvention = 0,
+                Flags = FunctionOrDelegateFlags.IsCxxConstructor | FunctionOrDelegateFlags.IsStatic,
+                NeedsReturnFixup = false,
+                IsCxxConstructor = true,
+                WriteCustomAttrs = _ => {},
+                CustomAttrGeneratorData = null!
+            };
+            _outputBuilder.BeginFunctionOrDelegate(in cctorDesc, ref isUnsafe);
+            _outputBuilder.BeginFunctionInnerPrototype(in cctorDesc);
+            _outputBuilder.EndFunctionInnerPrototype(in cctorDesc);
+            _outputBuilder.BeginInnerFunctionBody();
+            _outputBuilder.EndInnerFunctionBody();
+            _outputBuilder.EndFunctionOrDelegate(in cctorDesc);
+            // TODO selectors
+            _outputBuilder.EndStruct(in sDesc);
+        }
+        StopUsingOutputBuilder();
     }
 
     private void VisitRecordDecl(RecordDecl recordDecl)

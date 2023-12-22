@@ -1677,6 +1677,12 @@ public unsafe partial struct CXCursor : IEquatable<CXCursor>
 
     public readonly long VtblIdx => clangsharp.Cursor_getVtblIdx(this);
 
+    public readonly CXString Selector => clangsharp.Cursor_getSelector(this);
+
+    public readonly CXString GetterName => clangsharp.Cursor_getGetterName(this);
+
+    public readonly CXString SetterName => clangsharp.Cursor_getSetterName(this);
+
     internal readonly string DebuggerDisplayString
     {
         get

@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace ClangSharp.UnitTests;
 
-[Platform("unix")]
+[Platform("unix,macosx")]
 public sealed class CSharpPreviewUnix_DeprecatedToObsoleteTest : DeprecatedToObsoleteTest
 {
     protected override Task SimpleStructMembersImpl(string nativeType, string expectedManagedType)
@@ -13,7 +13,7 @@ public sealed class CSharpPreviewUnix_DeprecatedToObsoleteTest : DeprecatedToObs
         var inputContents = $@"struct MyStruct
 {{
     {nativeType} r;
-    
+
     [[deprecated]]
     {nativeType} g;
 

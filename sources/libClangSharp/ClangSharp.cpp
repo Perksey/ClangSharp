@@ -7,6 +7,7 @@
 #include "CXString.h"
 #include "CXTranslationUnit.h"
 #include "CXType.h"
+#include "clang/AST/DeclObjC.h"
 
 #ifdef _MSC_VER
 #pragma warning(push)
@@ -4816,6 +4817,36 @@ int64_t clangsharp_Cursor_getVtblIdx(CXCursor C) {
     }
 
     return -1;
+}
+
+CXString clangsharp_Cursor_getSelector(/* expected: ObjCMethodDecl */ CXCursor C) {
+    if (isDeclOrTU(C.kind)) {
+        const Decl* D = getCursorDecl(C);
+        if (const ObjCMethodDecl* CMD = dyn_cast<ObjCMethodDecl>(D)) {
+            return createDup(CMD->getSelector().getAsString());
+        }
+    }
+    return createEmpty();
+}
+
+CXString clangsharp_Cursor_getGetterName(/* expected: ObjCPropertyDecl */ CXCursor C) {
+    if (isDeclOrTU(C.kind)) {
+        const Decl* D = getCursorDecl(C);
+        if (const ObjCPropertyDecl* P = dyn_cast<ObjCPropertyDecl>(D)) {
+            return createDup(P->getGetterName().getAsString());
+        }
+    }
+    return createEmpty();
+}
+
+CXString clangsharp_Cursor_getSetterName(/* expected: ObjCPropertyDecl */ CXCursor C) {
+    if (isDeclOrTU(C.kind)) {
+        const Decl* D = getCursorDecl(C);
+        if (const ObjCPropertyDecl* P = dyn_cast<ObjCPropertyDecl>(D)) {
+            return createDup(P->getSetterName().getAsString());
+        }
+    }
+    return createEmpty();
 }
 
 CXString clangsharp_getVersion() {

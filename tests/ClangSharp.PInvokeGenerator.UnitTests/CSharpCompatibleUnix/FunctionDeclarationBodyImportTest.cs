@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace ClangSharp.UnitTests;
 
-[Platform("unix")]
+[Platform("unix,macosx")]
 public sealed class CSharpCompatibleUnix_FunctionDeclarationBodyImportTest : FunctionDeclarationBodyImportTest
 {
     protected override Task ArraySubscriptTestImpl()
@@ -739,7 +739,7 @@ int MyFunction()
     }
 
     // x = 0;
-    // 
+    //
     // for (;; x--)
     // {
     //     x += 2;
@@ -871,7 +871,7 @@ int MyFunction()
         x++;
 
     // x = 0;
-    // 
+    //
     // for (;; x--)
     //     x += 2;
 
@@ -1436,7 +1436,7 @@ bool MyFunction(const MyStruct& lhs, const MyStruct& rhs)
 
 void MyFunction()
 {
-    MyUnion myUnion;  
+    MyUnion myUnion;
     myUnion.a = 10;
 }
 ";

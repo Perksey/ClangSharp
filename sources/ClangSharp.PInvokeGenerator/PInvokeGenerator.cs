@@ -7299,7 +7299,7 @@ public sealed partial class PInvokeGenerator : IDisposable
         const string Cxx11AutoType = "auto";
         const string GnuAutoType = "__auto_type";
 
-        if (_config.Language is "c++")
+        if (_config.Language is "c++" or "objective-c++")
         {
             if (string.IsNullOrEmpty(_config.LanguageStandard))
             {

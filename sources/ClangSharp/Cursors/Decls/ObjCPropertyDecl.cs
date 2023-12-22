@@ -35,4 +35,8 @@ public sealed class ObjCPropertyDecl : NamedDecl
     public ObjCMethodDecl SetterMethodDecl => _setterMethodDecl.Value;
 
     public Type Type => _type.Value;
+
+    public string GetterName => Handle.GetterName.CString;
+
+    public string SetterName => Handle.SetterName.CString;
 }

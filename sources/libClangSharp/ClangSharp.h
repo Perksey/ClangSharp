@@ -747,6 +747,12 @@ CLANGSHARP_LINKAGE int64_t clangsharp_Cursor_getDtorVtblIdx(CXCursor C, CX_Destr
 
 CLANGSHARP_LINKAGE int64_t clangsharp_Cursor_getVtblIdx(CXCursor C);
 
+CLANGSHARP_LINKAGE CXString clangsharp_Cursor_getSelector(/* expected: ObjCMethodDecl */ CXCursor C);
+
+CLANGSHARP_LINKAGE CXString clangsharp_Cursor_getGetterName(/* expected: ObjCPropertyDecl */ CXCursor C);
+
+CLANGSHARP_LINKAGE CXString clangsharp_Cursor_getSetterName(/* expected: ObjCPropertyDecl */ CXCursor C);
+
 CLANGSHARP_LINKAGE CXString clangsharp_getVersion();
 
 CLANGSHARP_LINKAGE void clangsharp_TemplateArgument_dispose(CX_TemplateArgument T);
