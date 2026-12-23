@@ -37,6 +37,7 @@ internal static partial class Program
     {
         ["generate-aggressive-inlining"] = (GenerateAggressiveInlining, false),
         ["generate-callconv-member-function"] = (GenerateCallConvMemberFunction, false),
+        ["generate-canonical-type-attribute"] = (GenerateCanonicalTypeAttribute, false),
         ["generate-cpp-attributes"] = (GenerateCppAttributes, false),
         ["generate-disable-runtime-marshalling"] = (GenerateDisableRuntimeMarshalling, false),
         ["generate-doc-includes"] = (GenerateDocIncludes, false),

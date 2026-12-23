@@ -322,6 +322,8 @@ public sealed class PInvokeGeneratorConfiguration
 
     public bool GenerateCallConvMemberFunction => (_options & PInvokeGeneratorConfigurationOptions.GenerateCallConvMemberFunction) != 0;
 
+    public bool GenerateCanonicalTypeAttribute => (_options & PInvokeGeneratorConfigurationOptions.GenerateCanonicalTypeAttribute) != 0;
+
     public bool GenerateCompatibleCode => (_options & PInvokeGeneratorConfigurationOptions.GenerateCompatibleCode) != 0;
 
     public bool GenerateCppAttributes => (_options & PInvokeGeneratorConfigurationOptions.GenerateCppAttributes) != 0;

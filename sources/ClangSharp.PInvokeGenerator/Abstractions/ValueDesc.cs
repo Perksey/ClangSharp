@@ -11,6 +11,7 @@ internal struct ValueDesc
     public string TypeName { get; set; }
     public string EscapedName { get; set; }
     public string? NativeTypeName { get; set; }
+    public string? CanonicalTypeName { get; set; }
 
     public string ParentName { get; set; }
     public ValueKind Kind { get; set; }

@@ -32,6 +32,32 @@ namespace ClangSharp;
 
 public sealed partial class PInvokeGenerator
 {
+    // Gets the spelling of the canonical (fully desugared) type for a `[CanonicalType]` attribute. The
+    // attribute accompanies `[NativeTypeName]`, so nothing is returned when that is not emitted or when
+    // the canonical spelling would only repeat it. Anonymous tag types are skipped as clang spells them
+    // with the path of the file that declares them, which differs between machines.
+    private string? GetCanonicalTypeName(Type? type, string? nativeTypeName)
+    {
+        if (!_config.GenerateCanonicalTypeAttribute || (type is null) || string.IsNullOrWhiteSpace(nativeTypeName))
+        {
+            return null;
+        }
+
+        var canonicalTypeName = type.CanonicalType.AsString;
+
+        if (string.IsNullOrWhiteSpace(canonicalTypeName) || canonicalTypeName.Equals(nativeTypeName, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        if (canonicalTypeName.Contains("(unnamed ", StringComparison.Ordinal) || canonicalTypeName.Contains("(anonymous ", StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        return canonicalTypeName;
+    }
+
     private string GetTargetTypeName(Cursor cursor, out string nativeTypeName)
     {
         var targetTypeName = "";

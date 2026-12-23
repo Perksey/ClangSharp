@@ -440,6 +440,7 @@ public partial class PInvokeGenerator
             hasNamespaceContent = GenerateNativeAlignmentAttribute(this, stream, leaveStreamOpen, hasNamespaceContent);
             hasNamespaceContent = GenerateNativeInheritanceAttribute(this, stream, leaveStreamOpen, hasNamespaceContent);
             hasNamespaceContent = GenerateNativeTypeNameAttribute(this, stream, leaveStreamOpen, hasNamespaceContent);
+            hasNamespaceContent = GenerateCanonicalTypeAttribute(this, stream, leaveStreamOpen, hasNamespaceContent);
             hasNamespaceContent = GenerateNativeAnnotationAttribute(this, stream, leaveStreamOpen, hasNamespaceContent);
             hasNamespaceContent = GenerateSetsLastSystemErrorAttribute(this, stream, leaveStreamOpen, hasNamespaceContent);
             hasNamespaceContent = GenerateVtblIndexAttribute(this, stream, leaveStreamOpen, hasNamespaceContent);
@@ -798,6 +799,114 @@ public partial class PInvokeGenerator
             sw.WriteLine();
             sw.Write(indentString);
             sw.WriteLine("    /// <summary>Gets the name of the base type that was inherited from in the native signature.</summary>");
+            sw.Write(indentString);
+            sw.WriteLine("    public string Name => _name;");
+            sw.Write(indentString);
+            sw.WriteLine('}');
+
+            if (generator.Config.GenerateMultipleFiles && !generator.Config.GenerateFileScopedNamespaces)
+            {
+                sw.WriteLine('}');
+            }
+
+            if (!leaveStreamOpen)
+            {
+                stream = null;
+            }
+
+            return true;
+        }
+
+        static bool GenerateCanonicalTypeAttribute(PInvokeGenerator generator, Stream? stream, bool leaveStreamOpen, bool hasNamespaceContent)
+        {
+            var config = generator.Config;
+
+            if (!config.GenerateCanonicalTypeAttribute)
+            {
+                return hasNamespaceContent;
+            }
+
+            if (stream is null)
+            {
+                var outputPath = Path.Combine(config.OutputLocation, "CanonicalTypeAttribute.cs");
+                stream = generator._outputStreamFactory(outputPath);
+            }
+
+            using var sw = new StreamWriter(stream, s_defaultStreamWriterEncoding, DefaultStreamWriterBufferSize, leaveStreamOpen);
+            sw.NewLine = "\n";
+
+            var indentString = "    ";
+
+            if (generator.Config.GenerateMultipleFiles)
+            {
+                if (!string.IsNullOrEmpty(config.HeaderText))
+                {
+                    sw.WriteLine(config.HeaderText);
+                }
+
+                sw.WriteLine("using System;");
+                sw.WriteLine("using System.Diagnostics;");
+                sw.WriteLine();
+
+                sw.Write("namespace ");
+                sw.Write(generator.GetNamespace("CanonicalTypeAttribute"));
+
+                if (generator.Config.GenerateFileScopedNamespaces)
+                {
+                    sw.WriteLine(';');
+                    sw.WriteLine();
+                    indentString = "";
+                }
+                else
+                {
+                    sw.WriteLine();
+                    sw.WriteLine('{');
+                }
+            }
+            else
+            {
+                // The shared namespace is already open; emit only the type body, separated from
+                // the preceding content by a blank line.
+
+                if (generator.Config.GenerateFileScopedNamespaces)
+                {
+                    indentString = "";
+                }
+
+                if (hasNamespaceContent)
+                {
+                    sw.WriteLine();
+                }
+            }
+
+            sw.Write(indentString);
+            sw.WriteLine("/// <summary>Defines the canonical type of a member, with all typedefs and other sugar removed, as it was used in the native signature.</summary>");
+            sw.Write(indentString);
+            sw.WriteLine("[AttributeUsage(AttributeTargets.Enum | AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter | AttributeTargets.ReturnValue, AllowMultiple = false, Inherited = true)]");
+            sw.Write(indentString);
+            sw.WriteLine("[Conditional(\"DEBUG\")]");
+            sw.Write(indentString);
+            sw.WriteLine("internal sealed partial class CanonicalTypeAttribute : Attribute");
+            sw.Write(indentString);
+            sw.WriteLine('{');
+            sw.Write(indentString);
+            sw.WriteLine("    private readonly string _name;");
+            sw.WriteLine();
+            sw.Write(indentString);
+            sw.WriteLine("    /// <summary>Initializes a new instance of the <see cref=\"CanonicalTypeAttribute\" /> class.</summary>");
+            sw.Write(indentString);
+            sw.WriteLine("    /// <param name=\"name\">The name of the canonical type that was used in the native signature.</param>");
+            sw.Write(indentString);
+            sw.WriteLine("    public CanonicalTypeAttribute(string name)");
+            sw.Write(indentString);
+            sw.WriteLine("    {");
+            sw.Write(indentString);
+            sw.WriteLine("        _name = name;");
+            sw.Write(indentString);
+            sw.WriteLine("    }");
+            sw.WriteLine();
+            sw.Write(indentString);
+            sw.WriteLine("    /// <summary>Gets the name of the canonical type that was used in the native signature.</summary>");
             sw.Write(indentString);
             sw.WriteLine("    public string Name => _name;");
             sw.Write(indentString);

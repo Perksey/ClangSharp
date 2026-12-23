@@ -817,6 +817,7 @@ public partial class PInvokeGenerator
                 EscapedName = EscapeAndStripMethodName(name),
                 IsMemberFunction = true,
                 NativeTypeName = nativeTypeName,
+                CanonicalTypeName = GetCanonicalTypeName(returnType, nativeTypeName),
                 HasFnPtrCodeGen = !_config.ExcludeFnptrCodegen,
                 IsCtxCxxRecord = true,
                 IsCxxRecordCtxUnsafe = IsUnsafe(cxxRecordDecl),
@@ -911,6 +912,7 @@ public partial class PInvokeGenerator
             var desc = new FieldDesc {
                 AccessSpecifier = AccessSpecifier.Public,
                 NativeTypeName = nativeTypeName,
+                CanonicalTypeName = GetCanonicalTypeName(cxxMethodDecl.Type, nativeTypeName),
                 EscapedName = escapedName,
                 Offset = null,
                 NeedsNewKeyword = NeedsNewKeyword(remappedName),
@@ -985,6 +987,7 @@ public partial class PInvokeGenerator
                 IsMemberFunction = true,
                 IsInherited = isInherited,
                 NativeTypeName = nativeTypeName,
+                CanonicalTypeName = GetCanonicalTypeName(returnType, nativeTypeName),
                 NeedsNewKeyword = NeedsNewKeyword(name, cxxMethodDecl.Parameters),
                 HasFnPtrCodeGen = !_config.ExcludeFnptrCodegen,
                 IsCtxCxxRecord = true,
@@ -1238,6 +1241,13 @@ public partial class PInvokeGenerator
             if (string.IsNullOrWhiteSpace(nativeTypeName))
             {
                 nativeTypeName = typeName;
+            }
+
+            var canonicalTypeName = GetCanonicalTypeName(fieldDecl.Type, nativeTypeName);
+
+            if (canonicalTypeName is not null)
+            {
+                canonicalTypeName += $" : {fieldDecl.BitWidthValue}";
             }
 
             nativeTypeName += $" : {fieldDecl.BitWidthValue}";
@@ -1537,6 +1547,7 @@ public partial class PInvokeGenerator
             var desc = new FieldDesc {
                 AccessSpecifier = accessSpecifier,
                 NativeTypeName = nativeTypeName,
+                CanonicalTypeName = canonicalTypeName,
                 EscapedName = escapedName,
                 ParentName = GetRemappedCursorName(parent),
                 Offset = null,

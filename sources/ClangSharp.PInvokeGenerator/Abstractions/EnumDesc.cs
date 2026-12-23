@@ -9,6 +9,7 @@ internal struct EnumDesc
     public string TypeName { get; set; }
     public string EscapedName { get; set; }
     public string NativeType { get; set; }
+    public string? CanonicalType { get; set; }
     public CXSourceLocation? Location { get; set; }
     public EnumFlags Flags { get; set; }
 

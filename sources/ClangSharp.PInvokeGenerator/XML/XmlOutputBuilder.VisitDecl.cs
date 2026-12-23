@@ -109,6 +109,7 @@ internal partial class XmlOutputBuilder
         _ = _sb.Append("<type");
 
         AddNativeTypeNameAttribute(desc.NativeTypeName);
+        AddCanonicalTypeAttribute(desc.CanonicalTypeName);
     }
 
     public void WriteFixedCountField(string typeName, string escapedName, string fixedName, string count)
@@ -181,6 +182,7 @@ internal partial class XmlOutputBuilder
         _ = _sb.Append("<type");
 
         AddNativeTypeNameAttribute(desc.NativeTypeName);
+        AddCanonicalTypeAttribute(desc.CanonicalTypeName);
 
         _ = _sb.Append('>');
         _ = _sb.Append(EscapeText(desc.ReturnType));
@@ -415,6 +417,18 @@ internal partial class XmlOutputBuilder
     public void BeginDereference() => _sb.Append("<deref>");
 
     public void EndDereference() => _sb.Append("</deref>");
+
+    private void AddCanonicalTypeAttribute(string? canonicalTypeName)
+    {
+        if (string.IsNullOrWhiteSpace(canonicalTypeName))
+        {
+            return;
+        }
+
+        _ = _sb.Append(" canonical=\"");
+        _ = _sb.Append(EscapeText(canonicalTypeName));
+        _ = _sb.Append('"');
+    }
 
     private void AddNativeTypeNameAttribute(string? nativeTypeName)
     {

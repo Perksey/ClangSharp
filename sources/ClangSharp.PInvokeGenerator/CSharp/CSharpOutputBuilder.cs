@@ -375,6 +375,44 @@ internal sealed partial class CSharpOutputBuilder(string name, PInvokeGenerator 
         }
     }
 
+    private void AddCanonicalTypeAttribute(string canonicalTypeName, string? prefix = null, string? postfix = null, string? attributePrefix = null)
+    {
+        if (string.IsNullOrWhiteSpace(canonicalTypeName))
+        {
+            return;
+        }
+
+        if (prefix is null)
+        {
+            WriteIndentation();
+        }
+        else
+        {
+            WriteNewlineIfNeeded();
+            Write(prefix);
+        }
+
+        Write('[');
+
+        if (attributePrefix != null)
+        {
+            Write(attributePrefix);
+        }
+
+        Write("CanonicalType(\"");
+        Write(PInvokeGenerator.EscapeString(canonicalTypeName));
+        Write("\")]");
+
+        if (postfix is null)
+        {
+            NeedsNewline = true;
+        }
+        else
+        {
+            Write(postfix);
+        }
+    }
+
     private void AddNativeTypeNameAttribute(string nativeTypeName, string? prefix = null, string? postfix = null, string? attributePrefix = null)
     {
         foreach (var entry in _generator.Config.NativeTypeNamesToStrip)

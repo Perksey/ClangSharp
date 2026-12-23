@@ -97,6 +97,9 @@ public partial class PInvokeGenerator
 
             var typeName = GetTargetTypeName(varDecl, out var nativeTypeName);
 
+            // A macro's NativeTypeName is its `#define` rather than a type, so it has no canonical counterpart.
+            var canonicalTypeName = isMacroDefinitionRecord ? null : GetCanonicalTypeName(varDecl.Type, nativeTypeName);
+
             if (isMacroDefinitionRecord)
             {
                 var nativeTypeNameBuilder = new StringBuilder("#define");
@@ -258,6 +261,7 @@ public partial class PInvokeGenerator
                 TypeName = typeName,
                 EscapedName = escapedName,
                 NativeTypeName = nativeTypeName,
+                CanonicalTypeName = canonicalTypeName,
                 Kind = kind,
                 Flags = flags,
                 Location = varDecl.Location,

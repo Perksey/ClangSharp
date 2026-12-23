@@ -51,6 +51,11 @@ internal partial class CSharpOutputBuilder : IOutputBuilder
             AddNativeTypeNameAttribute(desc.NativeTypeName);
         }
 
+        if (desc.CanonicalTypeName is not null)
+        {
+            AddCanonicalTypeAttribute(desc.CanonicalTypeName);
+        }
+
         if (desc.Location is { } location)
         {
             WriteSourceLocation(location, false);
@@ -280,6 +285,11 @@ internal partial class CSharpOutputBuilder : IOutputBuilder
             AddNativeTypeNameAttribute(desc.NativeType);
         }
 
+        if (desc.CanonicalType is not null)
+        {
+            AddCanonicalTypeAttribute(desc.CanonicalType);
+        }
+
         if (desc.Location is {} location)
         {
             WriteSourceLocation(location, false);
@@ -324,6 +334,11 @@ internal partial class CSharpOutputBuilder : IOutputBuilder
         if (desc.NativeTypeName is not null)
         {
             AddNativeTypeNameAttribute(desc.NativeTypeName);
+        }
+
+        if (desc.CanonicalTypeName is not null)
+        {
+            AddCanonicalTypeAttribute(desc.CanonicalTypeName);
         }
 
         if (desc.CppAttributes is not null)
@@ -499,6 +514,11 @@ internal partial class CSharpOutputBuilder : IOutputBuilder
             AddNativeTypeNameAttribute(desc.NativeTypeName, attributePrefix: "return: ");
         }
 
+        if ((desc.CanonicalTypeName is not null) && !desc.IsManualImport)
+        {
+            AddCanonicalTypeAttribute(desc.CanonicalTypeName, attributePrefix: "return: ");
+        }
+
         desc.WriteCustomAttrs?.Invoke(desc.CustomAttrGeneratorData);
 
         if (desc.NeedsUnscopedRef)
@@ -633,6 +653,11 @@ internal partial class CSharpOutputBuilder : IOutputBuilder
             if (info.NativeTypeName is not null)
             {
                 AddNativeTypeNameAttribute(info.NativeTypeName, prefix: "", postfix: " ");
+            }
+
+            if (info.CanonicalTypeName is not null)
+            {
+                AddCanonicalTypeAttribute(info.CanonicalTypeName, prefix: "", postfix: " ");
             }
 
             if (info.CppAttributes is not null)

@@ -501,6 +501,7 @@ public partial class PInvokeGenerator
                     TypeName = typeName,
                     EscapedName = escapedName,
                     NativeType = nativeTypeName,
+                    CanonicalType = GetCanonicalTypeName(enumDecl.IntegerType, nativeTypeName),
                     Location = enumDecl.Location,
                     IsNested = enumDecl.DeclContext is TagDecl,
                     WriteCustomAttrs = static context => {
@@ -556,6 +557,7 @@ public partial class PInvokeGenerator
         var desc = new FieldDesc {
             AccessSpecifier = accessSpecifier,
             NativeTypeName = nativeTypeName,
+            CanonicalTypeName = GetCanonicalTypeName(type, nativeTypeName),
             CppAttributes = _config.GenerateCppAttributes
                 ? fieldDecl.Attrs.Select(x => EscapeString(x.Spelling))
                 : null,
@@ -705,6 +707,7 @@ public partial class PInvokeGenerator
         var desc = new FunctionOrDelegateDesc {
             AccessSpecifier = accessSpecifier,
             NativeTypeName = isCompoundAssignmentOperator ? null! : nativeTypeName,
+            CanonicalTypeName = isCompoundAssignmentOperator ? null : GetCanonicalTypeName(returnType, nativeTypeName),
             EscapedName = escapedName,
             ParentName = parentName,
             EntryPoint = entryPoint,
@@ -1347,6 +1350,7 @@ public partial class PInvokeGenerator
                 Name = escapedName,
                 Type = typeName,
                 NativeTypeName = nativeTypeName,
+                CanonicalTypeName = GetCanonicalTypeName(type, nativeTypeName),
                 CppAttributes = _config.GenerateCppAttributes
                     ? parmVarDecl.Attrs.Select(x => EscapeString(x.Spelling))
                     : null,
@@ -1448,6 +1452,7 @@ public partial class PInvokeGenerator
                 Name = escapedName,
                 Type = typeName,
                 NativeTypeName = nativeTypeName,
+                CanonicalTypeName = GetCanonicalTypeName(type, nativeTypeName),
                 CppAttributes = _config.GenerateCppAttributes
                     ? parmVarDecl.Attrs.Select(x => EscapeString(x.Spelling))
                     : null,
@@ -1601,6 +1606,7 @@ public partial class PInvokeGenerator
                     IsVirtual = true, // such that it outputs as a delegate
                     IsUnsafe = IsUnsafe(typedefDecl, functionProtoType),
                     NativeTypeName = nativeTypeName,
+                    CanonicalTypeName = GetCanonicalTypeName(returnType, nativeTypeName),
                     ReturnType = returnTypeName,
                     Location = typedefDecl.Location,
                     HasBody = true,

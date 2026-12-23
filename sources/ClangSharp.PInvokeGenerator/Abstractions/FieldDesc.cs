@@ -10,6 +10,7 @@ internal struct FieldDesc
 {
     public AccessSpecifier AccessSpecifier { get; set; }
     public string? NativeTypeName { get; set; }
+    public string? CanonicalTypeName { get; set; }
     public IEnumerable<string>? CppAttributes { get; set; }
     public string EscapedName { get; set; }
     public string ParentName { get; set; }
